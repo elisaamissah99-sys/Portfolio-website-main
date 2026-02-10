@@ -1,828 +1,842 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Elisa Amissah, portfolio, Elisa, Web Developer, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
-    <meta name="description" content="Welcome to Elisa's Portfolio. A Web Developer" />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Favicon -->
-    <link id='favicon' rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
-    <title>Portfolio | Elisa</title>
-    <style>
-    
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-        }
-        
-        /* Ensure all sections don't exceed viewport width */
-        section {
-            max-width: 100vw;
-            overflow: hidden;
-        }
-        
-        /* Fix for particles.js canvas overflow */
-        #particles-js {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            left: 0;
-            top: 0;
-        }
 
-        /* Skills Section Styles - 4 columns */
-        .skills .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 5%;
-        }
-        
-        .skills .row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-        }
-        
-        .skills .bar {
-            background: #fff;
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            min-height: 120px;
-        }
-        
-        .skills .bar:hover {
-            transform: translateY(-0.3rem);
-            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
-        }
-        
-        .skills .bar .info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .skills .bar .info span {
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #444;
-            margin-top: 0.5rem;
-        }
-        
-        .skills .bar .info i {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        /* Skill icons */
-        .skills .html i { color: #e34c26; }
-        .skills .css i { color: #264de4; }
-        .skills .javascript i { color: #f0db4f; }
-        .skills .python i { color: #306998; }
-        .skills .nicegui i { color: #6c63ff; }
-        .skills .tailwind i { color: #38bdf8; }
-        .skills .api i { color: #4CAF50; }
-        .skills .pymongo i { color: #47A248; }
-        .skills .netlify i { color: #15847D; }
-        .skills .github i { color: #333; }
-        .skills .render i { color: #46e3b7; }
-        
-        /* Projects Section Styles */
-        .projects {
-            padding: 5rem 5%;
-            background: #f0f0f0;
-        }
-        
-        .projects .box-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .projects .box {
-            background: #fff;
-            border-radius: 0.5rem;
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            transition: 0.3s;
-        }
-        
-        .projects .box:hover {
-            transform: translateY(-0.5rem);
-            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
-        }
-        
-        .projects .box .image {
-            height: 20rem;
-            overflow: hidden;
-            width: 100%;
-        }
-        
-        .projects .box .image img {
-            height: 100%;
-            width: 100%;
-            object-fit: cover;
-            transition: 0.3s;
-        }
-        
-        .projects .box:hover .image img {
-            transform: scale(1.1);
-        }
-        
-        .projects .box .content {
-            padding: 2rem;
-        }
-        
-        .projects .box .content h3 {
-            font-size: 2rem;
-            color: #444;
-            margin-bottom: 1rem;
-        }
-        
-        .projects .box .content p {
-            font-size: 1.4rem;
-            color: #666;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-        
-        .projects .box .content .tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .projects .box .content .tech span {
-            font-size: 1.2rem;
-            padding: 0.5rem 1rem;
-            background: rgba(108, 99, 255, 0.1);
-            color: #6c63ff;
-            border-radius: 0.5rem;
-        }
-        
-        /* Education section - remove image styling */
-        .education .box .image {
-            display: none;
-        }
-        
-        .education .box .content {
-            width: 100%;
-            text-align: center;
-        }
-        
-        /* Responsive adjustments */
-        @media (max-width: 992px) {
-            .skills .row {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .skills .row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .projects .box-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .skills .row {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords"
+    content="Elisa Amissah, portfolio, Elisa, Web Developer, personal portfolio lifecodes, portfolio design, portfolio website, personal portfolio" />
+  <meta name="description" content="Welcome to Elisa's Portfolio. A Web Developer" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Favicon -->
+  <link id='favicon' rel="shortcut icon" href="./assets/images/contact1.png" type="image/x-png">
+  <title>Portfolio | Elisa</title>
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* Ensure all sections don't exceed viewport width */
+    section {
+      max-width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Fix for particles.js canvas overflow */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+    }
+
+    /* Skills Section Styles - 4 columns */
+    .skills .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .skills .row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .skills .bar {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 120px;
+    }
+
+    .skills .bar:hover {
+      transform: translateY(-0.3rem);
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+    }
+
+    .skills .bar .info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skills .bar .info span {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #444;
+      margin-top: 0.5rem;
+    }
+
+    .skills .bar .info i {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Skill icons */
+    .skills .bar .info img {
+      height: 4.5rem;
+      width: auto;
+      margin-bottom: 0.5rem;
+    }
+
+    .skills .html i {
+      color: #e34c26;
+    }
+
+    .skills .css i {
+      color: #264de4;
+    }
+
+    .skills .javascript i {
+      color: #f0db4f;
+    }
+
+    .skills .python i {
+      color: #306998;
+    }
+
+    .skills .nicegui i {
+      color: #6c63ff;
+    }
+
+    .skills .tailwind i {
+      color: #38bdf8;
+    }
+
+    .skills .api i {
+      color: #4CAF50;
+    }
+
+    .skills .pymongo i {
+      color: #47A248;
+    }
+
+    .skills .netlify i {
+      color: #15847D;
+    }
+
+    .skills .github i {
+      color: #333;
+    }
+
+    .skills .render i {
+      color: #46e3b7;
+    }
+
+    /* Projects Section Styles */
+    .projects {
+      padding: 5rem 5%;
+      background: #f0f0f0;
+    }
+
+    .projects .box-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .projects .box {
+      background: #fff;
+      border-radius: 0.5rem;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .projects .box:hover {
+      transform: translateY(-0.5rem);
+      box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+    }
+
+    .projects .box .image {
+      height: 20rem;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .projects .box .image img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .projects .box:hover .image img {
+      transform: scale(1.1);
+    }
+
+    .projects .box .content {
+      padding: 2rem;
+    }
+
+    .projects .box .content h3 {
+      font-size: 2rem;
+      color: #444;
+      margin-bottom: 1rem;
+    }
+
+    .projects .box .content p {
+      font-size: 1.4rem;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .projects .box .content .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .projects .box .content .tech span {
+      font-size: 1.2rem;
+      padding: 0.5rem 1rem;
+      background: rgba(108, 99, 255, 0.1);
+      color: #6c63ff;
+      border-radius: 0.5rem;
+    }
+
+    /* Education section - remove image styling */
+    .education .box .image {
+      display: none;
+    }
+
+    .education .box .content {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .skills .row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .skills .row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects .box-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body oncontextmenu="return false">
 
-<!-- pre loader -->
-<!-- <div class="loader-container">
-  <img draggable="false" src="./assets/images/preloader.gif" alt="">
-</div> -->
-
-<!-- navbar starts -->
-<header>
-        <a href="/" class="logo"><i class="fas fa-user"></i> Elisa</a>
-
-        <div id="menu" class="fas fa-bars"></div>
-        <nav class="navbar">
-            <ul>
-            <li><a class="active" href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-</header>
-<!-- navbar ends -->
 
 
-<!-- hero section starts -->
-<section class="home" id="home">
+  <!-- navbar starts -->
+  <header>
+    <a href="/" class="logo"><i class="fas fa-user"></i> Elisa</a>
+
+    <div id="menu" class="fas fa-bars"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- navbar ends -->
+
+
+  <!-- hero section starts -->
+  <section class="home" id="home">
     <div id="particles-js"></div>
 
     <div class="content">
-    <h2>Hi There,<br/> I'm Elisa Afua <span>Amissah Larbi</span></h2>
-    <p>i am into <span class="typing-text"></span></p>
-    <a href="#about" class="btn"><span>About Me</span>
-      <i class="fas fa-arrow-circle-down"></i>
-    </a>
-    <div class="socials">
+      <h2>Hi There,<br /> I'm Elisa Afua <span>Amissah Larbi</span></h2>
+      <p>i am into <span class="typing-text"></span></p>
+      <a href="#about" class="btn"><span>About Me</span>
+        <i class="fas fa-arrow-circle-down"></i>
+      </a>
+      <div class="socials">
         <ul class="social-icons">
-          <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-          <li><a class="github" aria-label="GitHub" href="https://github.com/elisaamissah99-sys" target="_blank"><i class="fab fa-github"></i></a></li>
+          <li><a class="linkedin" aria-label="LinkedIn"
+              href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193" target="_blank"><i
+                class="fab fa-linkedin"></i></a></li>
+          <li><a class="github" aria-label="GitHub" href="https://github.com/elisaamissah99-sys" target="_blank"><i
+                class="fab fa-github"></i></a></li>
         </ul>
       </div>
     </div>
-<div class="image">
-    <img draggable="false" class="tilt" src="./assets/images/portfolio-image.jpg" alt="">
-</div>
-</section>
-<!-- hero section ends -->
-
-
-<!-- about section starts -->
-<section class="about" id="about">
-  <h2 class="heading">
-    <i class="fas fa-user-alt"></i> About <span>Me</span>
-  </h2>
-
-  <div class="about-content">
-    <h3>I'm Elisa</h3>
-    <span class="tag">Frontend Developer</span>
-
-    <p>
-      I am a web developer who enjoys combining Python with modern frontend tools
-      to build clean, intuitive, and user-focused applications. I am currently
-      focused on creating responsive interfaces using NiceGUI, styled with
-      Tailwind, Quasar, and custom CSS. Each project helps me refine my skills,
-      explore new technologies, and grow as a frontend developer.
-    </p>
-
-    <div class="info">
-      <p><span>Email:</span> elisaamissah99@gmail.com</p>
-      <p><span>Location:</span> Accra, Ghana</p>
+    <div class="image">
+      <img draggable="false" class="tilt" src="./assets/images/portfolio-image.jpg" alt="">
     </div>
+  </section>
+  <!-- hero section ends -->
 
-    <div class="resumebtn">
-      <a
-        href="https://drive.google.com/file/d/1SkTZ6YMKJ3JJrBpl9QrqpTOJjG3IhNOw/view?usp=drive_link"
-        target="_blank"
-        class="btn"
-      >
-        <span>Resume</span>
-        <i class="fas fa-chevron-right"></i>
-      </a>
+
+  <!-- about section starts -->
+  <section class="about" id="about">
+    <h2 class="heading">
+      <i class="fas fa-user-alt"></i> About <span>Me</span>
+    </h2>
+
+    <div class="about-content">
+      <h3>I'm Elisa</h3>
+      <span class="tag">Frontend Developer</span>
+
+      <p>
+        I am a web developer who enjoys combining Python with modern frontend tools
+        to build clean, intuitive, and user-focused applications. I am currently
+        focused on creating responsive interfaces using NiceGUI, styled with
+        Tailwind, Quasar, and custom CSS. Each project helps me refine my skills,
+        explore new technologies, and grow as a frontend developer.
+      </p>
+
+      <div class="info">
+        <p><span>Email:</span> elisaamissah99@gmail.com</p>
+        <p><span>Location:</span> Accra, Ghana</p>
+      </div>
+
+      <div class="resumebtn">
+        <a href="https://drive.google.com/file/d/1SkTZ6YMKJ3JJrBpl9QrqpTOJjG3IhNOw/view?usp=drive_link" target="_blank"
+          class="btn">
+          <span>Resume</span>
+          <i class="fas fa-chevron-right"></i>
+        </a>
+      </div>
     </div>
-  </div>
-</section>
-<!-- about section ends -->
+  </section>
+  <!-- about section ends -->
 
 
-<!-- skills section starts -->
-<section class="skills" id="skills">
+  <!-- skills section starts -->
+  <section class="skills" id="skills">
 
     <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
 
     <div class="container">
-          <div class="row" id="skillsContainer">
-            <div class="bar html">
-                <div class="info">
-                    <i class="fab fa-html5"></i>
-                    <span>HTML</span>
-                </div>
-            </div>
-            
-            <div class="bar css">
-                <div class="info">
-                    <i class="fab fa-css3-alt"></i>
-                    <span>CSS</span>
-                </div>
-            </div>
-            
-            <div class="bar javascript">
-                <div class="info">
-                    <i class="fab fa-js-square"></i>
-                    <span>JavaScript</span>
-                </div>
-            </div>
-            
-            <div class="bar python">
-                <div class="info">
-                    <i class="fab fa-python"></i>
-                    <span>Python</span>
-                </div>
-            </div>
-            
-            <div class="bar nicegui">
-                <div class="info">
-                    <i class="fas fa-window-restore"></i>
-                    <span>NiceGUI</span>
-                </div>
-            </div>
-            
-            <div class="bar tailwind">
-                <div class="info">
-                    <i class="fas fa-palette"></i>
-                    <span>Tailwind CSS</span>
-                </div>
-            </div>
-            
-            <div class="bar api">
-                <div class="info">
-                    <i class="fas fa-network-wired"></i>
-                    <span>API Integration</span>
-                </div>
-            </div>
-            
-            <div class="bar pymongo">
-                <div class="info">
-                    <i class="fas fa-database"></i>
-                    <span>PyMongo</span>
-                </div>
-            </div>
-            
-            <div class="bar netlify">
-                <div class="info">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                    <span>Netlify</span>
-                </div>
-            </div>
-            
-            <div class="bar github">
-                <div class="info">
-                    <i class="fab fa-github"></i>
-                    <span>GitHub</span>
-                </div>
-            </div>
-            
-            <div class="bar render">
-                <div class="info">
-                    <i class="fas fa-server"></i>
-                    <span>Render</span>
-                </div>
-            </div>
+      <div class="row" id="skillsContainer">
+        <div class="bar html">
+          <div class="info">
+            <i class="fab fa-html5"></i>
+            <span>HTML</span>
+          </div>
+        </div>
+
+        <div class="bar css">
+          <div class="info">
+            <i class="fab fa-css3-alt"></i>
+            <span>CSS</span>
+          </div>
+        </div>
+
+        <div class="bar javascript">
+          <div class="info">
+            <i class="fab fa-js-square"></i>
+            <span>JavaScript</span>
+          </div>
+        </div>
+
+        <div class="bar python">
+          <div class="info">
+            <i class="fab fa-python"></i>
+            <span>Python</span>
+          </div>
+        </div>
+
+        <div class="bar nicegui">
+          <div class="info">
+            <i class="fas fa-window-restore"></i>
+            <span>NiceGUI</span>
+          </div>
+        </div>
+
+        <div class="bar tailwind">
+          <div class="info">
+            <img src="./assets/images/skills/TailwindCSS.png" alt="Tailwind CSS">
+            <span>Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="bar api">
+          <div class="info">
+            <i class="fas fa-network-wired"></i>
+            <span>API Integration</span>
+          </div>
+        </div>
+
+        <div class="bar pymongo">
+          <div class="info">
+            <i class="fas fa-database"></i>
+            <span>PyMongo</span>
+          </div>
+        </div>
+
+        <div class="bar netlify">
+          <div class="info">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Netlify</span>
+          </div>
+        </div>
+
+        <div class="bar github">
+          <div class="info">
+            <i class="fab fa-github"></i>
+            <span>GitHub</span>
+          </div>
+        </div>
+
+        <div class="bar render">
+          <div class="info">
+            <i class="fas fa-server"></i>
+            <span>Render</span>
+          </div>
+        </div>
       </div>
-</div>
-</section>
-<!-- skills section ends -->
+    </div>
+  </section>
+  <!-- skills section ends -->
 
 
-<!-- education section starts -->
-<section class="education" id="education">
+  <!-- education section starts -->
+  <section class="education" id="education">
 
-  <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
+    <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
 
     <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
 
     <div class="box-container">
 
-    <div class="box">
+      <div class="box">
         <div class="content">
-        <h3>Bachelor of Science in Agricultural Engineering </h3>
-        <p>Kwame Nkrumah University of Science and Technology | KNUST, Kumasi-Ghana.</p>
-        <h4>2019-2023 | Completed</h4>
+          <h3>Bachelor of Science in Agricultural Engineering </h3>
+          <p>Kwame Nkrumah University of Science and Technology | KNUST, Kumasi-Ghana.</p>
+          <h4>2019-2023 | Completed</h4>
         </div>
-    </div>
+      </div>
 
-    <div class="box">
+      <div class="box">
         <div class="content">
-        <h3>Web Developer Program </h3>
-        <p>Meltwater Entrepreneurial School of Technology | MEST, Africa.</p>
-        <h4>2025 | Completed</h4>
-        </div>
-    </div>  
-
-</div>
-</section>
-<!-- education section ends -->
-
-<!-- projects section starts -->
-<section class="projects" id="projects">
-  <h2 class="heading">
-    <i class="fas fa-briefcase"></i> Featured <span>Projects</span>
-  </h2>
-
-  <div class="box-container">
-
-    
-    <div class="box">
-      <div class="image">
-        <img
-          src="https://images.unsplash.com/photo-1623835694294-82f7112bc556?auto=format&fit=crop&w=600&q=80"
-          alt="Ghana Locations Explorer"
-        />
-      </div>
-
-      <div class="content">
-        <h3>Ghana Locations Explorer</h3>
-
-        <p>
-          An interactive web application that showcases popular locations in Accra
-          with category-based filtering and responsive card layouts.
-        </p>
-
-        <div class="tech">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a
-            href="https://YOUR-LIVE-DEMO-LINK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-          >
-            Live Demo
-          </a>
-          <a
-            href="https://YOUR-GITHUB-LINK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-          >
-            GitHub
-          </a>
+          <h3>Web Developer Program </h3>
+          <p>Meltwater Entrepreneurial School of Technology | MEST, Africa.</p>
+          <h4>2025 | Completed</h4>
         </div>
       </div>
+
     </div>
+  </section>
+  <!-- education section ends -->
 
-    <!-- College Event Manager -->
-    <div class="box">
-      <div class="image">
-        <img
-          src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"
-          alt="College Event Manager System"
-        />
-      </div>
+  <!-- projects section starts -->
+  <section class="projects" id="projects">
+    <h2 class="heading">
+      <i class="fas fa-briefcase"></i> Featured <span>Projects</span>
+    </h2>
 
-      <div class="content">
-        <h3>College Event Manager System</h3>
+    <div class="box-container">
 
-        <p>
-          A web-based event management system that allows colleges to create,
-          manage, and display events through a clean and responsive interface.
-        </p>
 
-        <div class="tech">
-          <span>Python</span>
-          <span>NiceGUI</span>
-          <span>Tailwind CSS</span>
+      <div class="box">
+        <div class="image">
+          <img src="https://images.unsplash.com/photo-1623835694294-82f7112bc556?auto=format&fit=crop&w=600&q=80"
+            alt="Ghana Locations Explorer" />
         </div>
 
-        <div class="project-links">
-          <a
-            href="https://YOUR-LIVE-DEMO-LINK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-          >
-            Live Demo
-          </a>
-          <a
-            href="https://YOUR-GITHUB-LINK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-          >
-            GitHub
-          </a>
+        <div class="content">
+          <h3>Ghana Locations Explorer</h3>
+
+          <p>
+            An interactive web application that showcases popular locations in Accra
+            with category-based filtering and responsive card layouts.
+          </p>
+
+          <div class="tech">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://YOUR-LIVE-DEMO-LINK" target="_blank" rel="noopener noreferrer" class="btn">
+              Live Demo
+            </a>
+            <a href="https://YOUR-GITHUB-LINK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub
+            </a>
+          </div>
         </div>
       </div>
+
+      <!-- College Event Manager -->
+      <div class="box">
+        <div class="image">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80"
+            alt="College Event Manager System" />
+        </div>
+
+        <div class="content">
+          <h3>College Event Manager System</h3>
+
+          <p>
+            A web-based event management system that allows colleges to create,
+            manage, and display events through a clean and responsive interface.
+          </p>
+
+          <div class="tech">
+            <span>Python</span>
+            <span>NiceGUI</span>
+            <span>Tailwind CSS</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://YOUR-LIVE-DEMO-LINK" target="_blank" rel="noopener noreferrer" class="btn">
+              Live Demo
+            </a>
+            <a href="https://YOUR-GITHUB-LINK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATDP Website -->
+      <div class="box">
+        <div class="image">
+          <img src="assets/atdp.jpg" alt="ATDP Website" />
+        </div>
+
+        <div class="content">
+          <h3>ATDP website</h3>
+
+          <p>
+            Developed the official platform for ATDP Ghana, a premier EdTech hub managing national Olympiads, STEM
+            initiatives, and "The Sharks Quiz" competition</p>
+          <p>Technologies used include HTML, CSS, and JavaScript to create an engaging and informative user experience.
+          </p>
+
+          </p>
+
+          <div class="tech">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+          </div>
+
+          <div class="project-links">
+            <a href="https://atdp.africa/" target="_blank" rel="noopener noreferrer" class="btn">
+              Live Demo
+            </a>
+            <a href="https://YOUR-GITHUB-LINK" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
     </div>
-
-    <!-- ATDP Website -->
-    <div class="box">
-      <div class="image">
-        <img
-          src="assets/atdp.jpg"
-          alt="ATDP Website"
-        />
-      </div>
-
-      <div class="content">
-        <h3>ATDP website</h3>
-
-        <p>
-                   Developed the official platform for ATDP Ghana, a premier EdTech hub managing national Olympiads, STEM initiatives, and "The Sharks Quiz" competition</p>
-          <p>Technologies used include HTML, CSS, and JavaScript to create an engaging and informative user experience.</p>
-    
-        </p>
-
-        <div class="tech">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="project-links">
-          <a
-            href="https://atdp.africa/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-          >
-            Live Demo
-          </a>
-          <a
-            href="https://YOUR-GITHUB-LINK"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-<!-- projects section ends -->
+  </section>
+  <!-- projects section ends -->
 
 
-<!-- experience section starts -->
-<section class="experience" id="experience">
+  <!-- experience section starts -->
+  <section class="experience" id="experience">
 
-  <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
+    <h2 class="heading"><i class="fas fa-briefcase"></i> Experience </h2>
 
-  <div class="timeline">
+    <div class="timeline">
 
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Front End Programming</h2>
-        </div>
-        <div class="desc">
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>Front End Programming</h2>
+          </div>
+          <div class="desc">
             <h3>Web Development</h3>
             <p>Structuring a web page with HTML and styling with CSS. </p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>Python Fundamentals</h2>
-        </div>
-        <div class="desc">
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>Python Fundamentals</h2>
+          </div>
+          <div class="desc">
             <h3>Programming</h3>
             <p>Variables and data types, writing functions and calling them with arguments.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>Javascript Fundamentals</h2>
-        </div>
-        <div class="desc">
-          <h3>Web Development</h3>
-          <p>Using core concepts like variables, functions, and control flow to enable dynamic and interactive behavior on websites.</p>
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>Javascript Fundamentals</h2>
+          </div>
+          <div class="desc">
+            <h3>Web Development</h3>
+            <p>Using core concepts like variables, functions, and control flow to enable dynamic and interactive
+              behavior on websites.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>CNC Programmer/Machinist</h2>
-        </div>
-        <div class="desc">
-             <h3>Manufacturing</h3>
-             <p>Using G-code to control machine tool paths, demonstrating an aptitude for structured, logical programming.</p>
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>CNC Programmer/Machinist</h2>
+          </div>
+          <div class="desc">
+            <h3>Manufacturing</h3>
+            <p>Using G-code to control machine tool paths, demonstrating an aptitude for structured, logical
+              programming.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="container right">
-      <div class="content">
-        <div class="tag">
-          <h2>AutoCAD/SolidWorks</h2>
-        </div>
-        <div class="desc">
+      <div class="container right">
+        <div class="content">
+          <div class="tag">
+            <h2>AutoCAD/SolidWorks</h2>
+          </div>
+          <div class="desc">
             <h3>Design</h3>
             <p>Logical Architecture, Precision and Debugging.</p>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="container left">
-      <div class="content">
-        <div class="tag">
-          <h2>Graphic Design</h2>
-        </div>
-        <div class="desc">
+      <div class="container left">
+        <div class="content">
+          <div class="tag">
+            <h2>Graphic Design</h2>
+          </div>
+          <div class="desc">
             <h3>Design</h3>
             <p>Competency in Adobe Illustrator and Canva. </p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="morebtn">
-    <a href="#contact" class="btn"><span>Contact Me</span>
-      <i class="fas fa-arrow-circle-right"></i>
-  </a>
-  </div>
+    <div class="morebtn">
+      <a href="#contact" class="btn"><span>Contact Me</span>
+        <i class="fas fa-arrow-circle-right"></i>
+      </a>
+    </div>
 
-</section>
-<!-- experience section ends -->
+  </section>
+  <!-- experience section ends -->
 
-<!-- contact section starts -->
-<section class="contact" id="contact">
-  
-  <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
+  <!-- contact section starts -->
+  <section class="contact" id="contact">
 
-  <div class="container">
-    <div class="content">
-      <div class="image-box">
-        <img draggable="false" src="./assets/images/contact1.png" alt="">
-      </div>
-    <form id="contact-form">
-      
-      <div class="form-group">
-        <div class="field">
-          <input type="text" name="name" placeholder="Name" required>
-          <i class='fas fa-user'></i>
+    <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
+
+    <div class="container">
+      <div class="content">
+        <div class="image-box">
+          <img draggable="false" src="./assets/images/contact1.png" alt="">
         </div>
-        <div class="field">
-          <input type="email" name="email" placeholder="Email" required>
-          <i class='fas fa-envelope'></i>
-        </div>
-        <div class="field">
-          <input type="text" name="phone" placeholder="Phone">
-          <i class='fas fa-phone-alt'></i>
-        </div>
-        <div class="message">
-        <textarea placeholder="Message" name="message" required></textarea>
-        <i class="fas fa-comment-dots"></i>
-        </div>
-        </div>
-      <div class="button-area">
-        <button type="submit">
-          Submit <i class="fa fa-paper-plane"></i></button>
-      </div>
-    </form>
-  </div>
-  </div>
-</section>
-<!-- contact section ends -->
+        <form id="contact-form">
 
-
-<!-- footer section starts -->
-<section class="footer">
-
-  <div class="box-container">
-
-      <div class="box">
-          <h3>Elisa's Portfolio</h3>
-          <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀. Connect with me !</p>
-      </div>
-
-      <div class="box">
-          <h3>quick links</h3>
-          <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-          <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-          <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-          <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-          <a href="#projects"><i class="fas fa-chevron-circle-right"></i> projects</a>
-          <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
-      </div>
-
-      <div class="box">
-          <h3>contact info</h3>
-          
-          <p> <i class="fas fa-envelope"></i>elisaamissah99@gmail.com</p>
-          <p> <i class="fas fa-map-marked-alt"></i>Accra, Ghana.</p>
-          <div class="share">
-
-              <a href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193" class="fab fa-linkedin" aria-label="LinkedIn" target="_blank"></a>
-              <a href="https://github.com/elisaamissah99-sys" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
-              <a href="mailto:elisaamissah99@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"></a>
+          <div class="form-group">
+            <div class="field">
+              <input type="text" name="name" placeholder="Name" required>
+              <i class='fas fa-user'></i>
+            </div>
+            <div class="field">
+              <input type="email" name="email" placeholder="Email" required>
+              <i class='fas fa-envelope'></i>
+            </div>
+            <div class="field">
+              <input type="text" name="phone" placeholder="Phone">
+              <i class='fas fa-phone-alt'></i>
+            </div>
+            <div class="message">
+              <textarea placeholder="Message" name="message" required></textarea>
+              <i class="fas fa-comment-dots"></i>
+            </div>
           </div>
+          <div class="button-area">
+            <button type="submit">
+              Submit <i class="fa fa-paper-plane"></i></button>
+          </div>
+        </form>
       </div>
-  </div>
-
-  <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193"> Elisa Amissah</a></h1>
-
-</section>
-<!-- footer section ends -->
+    </div>
+  </section>
+  <!-- contact section ends -->
 
 
-<!-- scroll top btn -->
-<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
-<!-- scroll back to top -->
+  <!-- footer section starts -->
+  <section class="footer">
+
+    <div class="box-container">
+
+      <div class="box">
+        <h3>Elisa's Portfolio</h3>
+        <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br /> <br /> Keep Rising
+          🚀. Connect with me !</p>
+      </div>
+
+      <div class="box">
+        <h3>quick links</h3>
+        <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
+        <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
+        <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
+        <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
+        <a href="#projects"><i class="fas fa-chevron-circle-right"></i> projects</a>
+        <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
+      </div>
+
+      <div class="box">
+        <h3>contact info</h3>
+
+        <p> <i class="fas fa-envelope"></i>elisaamissah99@gmail.com</p>
+        <p> <i class="fas fa-map-marked-alt"></i>Accra, Ghana.</p>
+        <div class="share">
+
+          <a href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193" class="fab fa-linkedin"
+            aria-label="LinkedIn" target="_blank"></a>
+          <a href="https://github.com/elisaamissah99-sys" class="fab fa-github" aria-label="GitHub" target="_blank"></a>
+          <a href="mailto:elisaamissah99@gmail.com" class="fas fa-envelope" aria-label="Mail" target="_blank"></a>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by <a
+        href="https://www.linkedin.com/in/elisabeth-amissah-larbi-143430193"> Elisa Amissah</a></h1>
+
+  </section>
+  <!-- footer section ends -->
 
 
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
-<!-- jquery cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- scroll top btn -->
+  <a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
+  <!-- scroll back to top -->
 
-<!-- typed.js cdn -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js" integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-<!-- particle.js links -->
-<script src="./assets/js/particles.min.js"></script>
-<script src="./assets/js/app.js"></script>
+  <!-- ==== ALL MAJOR JAVASCRIPT CDNS STARTS ==== -->
+  <!-- jquery cdn -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+    integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-<!-- vanilla tilt.js links -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js" integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- typed.js cdn -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js"
+    integrity="sha512-1KbKusm/hAtkX5FScVR5G36wodIMnVd/aP04af06iyQTkD17szAMGNmxfNH+tEuFp3Og/P5G32L1qEC47CZbUQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-<!-- scroll reveal anim -->
-<script src="https://unpkg.com/scrollreveal"></script>
-
-<script
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
-    ></script>
-
-<!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
-
-<script>
-    // Typing Text Animation
-    var typed = new Typed('.typing-text', {
-        strings: ['Web Development', 'Python Programming', 'Frontend Design', 'Problem Solving'],
-        typeSpeed: 100,
-        backSpeed: 50,
-        backDelay: 1000,
-        loop: true
+  <!-- particle.js links -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 80 },
+        color: { value: '#6c63ff' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 150,
+          color: '#6c63ff',
+          opacity: 0.4,
+          width: 1
+        },
+        move: { enable: true, speed: 2 }
+      }
     });
+  </script>
+  <!-- vanilla tilt.js links -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"
+    integrity="sha512-SttpKhJqONuBVxbRcuH0wezjuX+BoFoli0yPsnrAADcHsQMW8rkR84ItFHGIkPvhnlRnE2FaifDOUw+EltbuHg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- scroll reveal anim -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <!-- ==== ALL MAJOR JAVASCRIPT CDNS ENDS ==== -->
+
+  <script>
+
 
     // Contact Form Submission
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Get form values
-        const name = this.name.value;
-        const email = this.email.value;
-        const message = this.message.value;
-        
-        // Simple validation
-        if(name && email && message) {
-            // Here you would normally send the form data to a server
-            alert('Thank you for your message! I will get back to you soon.');
-            this.reset();
-        } else {
-            alert('Please fill in all required fields.');
-        }
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Get form values
+      const name = this.name.value;
+      const email = this.email.value;
+      const message = this.message.value;
+
+      // Simple validation
+      if (name && email && message) {
+        // Here you would normally send the form data to a server
+        alert('Thank you for your message! I will get back to you soon.');
+        this.reset();
+      } else {
+        alert('Please fill in all required fields.');
+      }
     });
 
     // Initialize animations
     ScrollReveal().reveal('.content, .image, .box, .bar, .container', {
-        delay: 300,
-        distance: '50px',
-        origin: 'bottom',
-        interval: 200,
-        easing: 'ease-in-out'
+      delay: 300,
+      distance: '50px',
+      origin: 'bottom',
+      interval: 200,
+      easing: 'ease-in-out'
     });
 
     // Initialize tilt effect on images
     VanillaTilt.init(document.querySelectorAll(".tilt"), {
-        max: 15,
-        speed: 400,
-        glare: true,
-        "max-glare": 0.2,
+      max: 15,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.2,
     });
-    
+
     // Remove skill bar animation function since we don't have progress bars anymore
     // The skills are now displayed as icon-based cards without measurements
-</script>
+  </script>
 
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/68a7fbaf661c3b192cff4c72/1j382u9up';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
 
+
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
 </body>
+
 </html>
