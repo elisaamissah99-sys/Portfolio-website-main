@@ -879,8 +879,8 @@ form .message textarea {
   border: 2px solid rgb(115, 3, 167);
 }
 
-.field input:focus ~ i,
-.message textarea:focus ~ i {
+.field input:focus~i,
+.message textarea:focus~i {
   color: rgb(115, 3, 167);
 }
 
@@ -1077,6 +1077,7 @@ form .button-area {
 
 /* Tablet and Mobile - 768px and below */
 @media (max-width: 768px) {
+
   /* Hamburger Menu */
   #menu {
     display: block !important;
